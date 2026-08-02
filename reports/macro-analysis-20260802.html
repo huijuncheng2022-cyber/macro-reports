@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宏观形势分析报告 · 2026年8月2日</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-sub: #f7f8fa;
+      --bg-card: #f0f2f5;
+      --border: #e2e5ea;
+      --text: #1a1a2e;
+      --text-sub: #5a5f72;
+      --text-muted: #9096a6;
+      --blue: #2563eb;
+      --blue-light: #eff4ff;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --yellow: #ca8a04;
+      --yellow-light: #fefce8;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --orange: #ea580c;
+      --cyan: #0891b2;
+    }
+    @page { size: A4; margin: 14mm 12mm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; font-size: 13px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+
+    /* ── Print pagination ── */
+    .page-break { break-before: page; }
+    .no-break { break-inside: avoid; }
+
+    /* ── Header ── */
+    .header {
+      text-align: center; padding: 36px 0 28px; margin-bottom: 32px;
+      border-bottom: 2px solid var(--blue);
+    }
+    .header h1 { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .header .sub { font-size: 13px; color: var(--text-sub); margin-top: 4px; letter-spacing: 1px; }
+    .header .date {
+      display: inline-block; margin-top: 12px; padding: 3px 14px;
+      background: var(--blue-light); border: 1px solid #c7d8fc; border-radius: 16px;
+      font-size: 12px; color: var(--blue); font-family: 'SF Mono','Fira Code',monospace;
+    }
+
+    /* ── Sections ── */
+    .section { margin-bottom: 36px; }
+    .s-title {
+      font-size: 16px; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--blue);
+      display: flex; align-items: center; gap: 8px; color: var(--text);
+    }
+    .s-title .n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; background: var(--blue); color: #fff;
+      font-size: 12px; font-weight: 700; border-radius: 5px; flex-shrink: 0;
+    }
+
+    /* ── Indicators ── */
+    .cat { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 2px; margin: 14px 0 6px 2px; }
+    .ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 700px) { .ind-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ind {
+      background: var(--bg-sub); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; break-inside: avoid;
+    }
+    .ind .lbl { font-size: 11px; color: var(--text-muted); }
+    .ind .val { font-size: 17px; font-weight: 700; font-family: 'SF Mono','Fira Code',monospace; margin: 2px 0; }
+    .ind .chg {
+      display: inline-block; font-size: 11px; font-family: 'SF Mono','Fira Code',monospace;
+      padding: 1px 6px; border-radius: 3px;
+    }
+    .chg-up { background: var(--red-light); color: var(--red); }
+    .chg-dn { background: var(--green-light); color: var(--green); }
+    .chg-fl { background: var(--yellow-light); color: var(--yellow); }
+
+    /* ── Chain blocks ── */
+    .chain { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; break-inside: avoid; overflow: hidden; }
+    .chain-hd {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--bg);
+    }
+    .chain-hd .ico {
+      width: 30px; height: 30px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+    }
+    .ico-geo { background: var(--red-light); }
+    .ico-pol { background: var(--blue-light); }
+    .ico-trd { background: var(--purple-light); }
+    .chain-hd h3 { font-size: 14px; font-weight: 700; }
+    .chain-hd .tag { font-size: 10px; padding: 2px 7px; border-radius: 3px; font-weight: 600; }
+    .tg-geo { background: var(--red-light); color: var(--red); }
+    .tg-pol { background: var(--blue-light); color: var(--blue); }
+    .tg-trd { background: var(--purple-light); color: var(--purple); }
+
+    .chain-bd { padding: 14px 18px; }
+    .narr { font-size: 13px; color: var(--text-sub); line-height: 1.8; margin-bottom: 12px; }
+    .narr strong { color: var(--text); }
+
+    /* Flow arrows */
+    .flow { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 10px 0; }
+    .fnode {
+      flex: 1 1 0; min-width: 80px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 5px; padding: 7px 8px; text-align: center;
+    }
+    .fnode .fl { font-size: 10px; color: var(--text-muted); }
+    .fnode .fv { font-size: 12px; font-weight: 700; font-family: 'SF Mono','Fira Code',monospace; }
+    .farr { display: flex; align-items: center; justify-content: center; width: 24px; flex-shrink: 0; color: var(--text-muted); font-size: 13px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px;
+      padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg);
+    }
+    .badge .bu { color: var(--red); font-weight: 700; }
+    .badge .bd { color: var(--green); font-weight: 700; }
+    .badge .bf { color: var(--yellow); font-weight: 700; }
+
+    .warn-note { margin-top: 10px; font-size: 12px; color: var(--orange); line-height: 1.6; }
+    .warn-note strong { color: var(--red); }
+
+    /* ── Table ── */
+    .tw { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th {
+      background: var(--bg-sub); padding: 9px 12px; text-align: left;
+      font-weight: 600; font-size: 11px; color: var(--text-sub);
+      border-bottom: 2px solid var(--border); white-space: nowrap;
+    }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { break-inside: avoid; }
+    .an { font-weight: 600; white-space: nowrap; }
+    .lv { font-family: 'SF Mono','Fira Code',monospace; font-weight: 600; }
+    .bt { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .bt-up { background: var(--red-light); color: var(--red); }
+    .bt-dn { background: var(--green-light); color: var(--green); }
+    .bt-fl { background: var(--yellow-light); color: var(--yellow); }
+    .tgh td { background: var(--blue-light); font-weight: 700; font-size: 11px; color: var(--blue); letter-spacing: 1px; padding: 6px 12px; }
+    .dc { display: flex; align-items: center; flex-wrap: wrap; gap: 0; font-size: 11px; color: var(--text-sub); }
+    .dc .di { white-space: nowrap; }
+    .dc .da { margin: 0 4px; color: var(--text-muted); font-size: 9px; }
+
+    /* ── Timeline ── */
+    .tl { position: relative; padding-left: 24px; }
+    .tl::before { content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px; width: 2px; background: var(--border); }
+    .tli { position: relative; margin-bottom: 14px; padding: 10px 14px; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 7px; break-inside: avoid; }
+    .tli::before { content: ''; position: absolute; left: -22px; top: 14px; width: 8px; height: 8px; background: var(--blue); border-radius: 50%; border: 2px solid var(--bg); }
+    .tli.hot { border-left: 3px solid var(--red); }
+    .tli.hot::before { background: var(--red); }
+    .tli .td { font-size: 11px; color: var(--blue); font-family: 'SF Mono','Fira Code',monospace; margin-bottom: 2px; }
+    .tli .tt { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+    .tli .tx { font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+
+    /* ── Scenarios ── */
+    .sc { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; break-inside: avoid; overflow: hidden; }
+    .sc-hd { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .sc-hd .si { width: 28px; height: 28px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .si-base { background: var(--blue-light); }
+    .si-risk { background: var(--red-light); }
+    .si-bull { background: var(--green-light); }
+    .sc-hd h4 { font-size: 14px; font-weight: 700; }
+    .sc-hd .prob { margin-left: auto; font-size: 11px; font-family: 'SF Mono','Fira Code',monospace; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border); color: var(--text-sub); }
+    .sc-bd { padding: 14px 16px; }
+    .sc-bd .prem { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.7; }
+    .sc-bd .prem strong { color: var(--text); }
+    .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .sig { grid-template-columns: 1fr; } }
+    .sib { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+    .sib h5 { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; letter-spacing: 1px; }
+    .sib ul { list-style: none; padding: 0; }
+    .sib li { font-size: 11px; color: var(--text-sub); padding: 2px 0 2px 12px; position: relative; }
+    .sib li::before { position: absolute; left: 0; font-weight: 700; font-size: 10px; }
+    .sib.pos li::before { content: '\25B2'; color: var(--red); }
+    .sib.neg li::before { content: '\25BC'; color: var(--green); }
+    .sib.mix li::before { content: '\25C6'; color: var(--yellow); }
+
+    .verdict { margin-top: 16px; padding: 16px 18px; background: var(--bg-sub); border: 1px solid var(--border); border-radius: 10px; break-inside: avoid; }
+    .verdict h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .vg { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+    .vi { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 6px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; }
+    .vi .vn { color: var(--text-sub); }
+    .vi .vc { font-weight: 700; margin-left: auto; }
+    .vc-up { color: var(--red); }
+    .vc-dn { color: var(--green); }
+    .vc-fl { color: var(--yellow); }
+    .vnote { margin-top: 10px; font-size: 11px; color: var(--text-muted); }
+
+    .footer { text-align: center; padding: 24px 0; margin-top: 32px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+    .footer span { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 宏观形势分析报告</h1>
+  <div class="sub">MACRO LANDSCAPE BRIEFING</div>
+  <div class="date">2026-08-02 SAT · 数据截至 08.01 收盘</div>
+</div>
+
+<div class="container">
+
+<!-- ═══ 1 · 关键指标速览 ═══ -->
+<div class="section no-break">
+  <div class="s-title"><span class="n">1</span> 关键指标速览</div>
+
+  <div class="cat">💱 货币 / 汇率 / 债券</div>
+  <div class="ind-grid">
+    <div class="ind"><div class="lbl">美元指数 DXY</div><div class="val">99.78</div><span class="chg chg-dn">▼ 周-1.66%</span></div>
+    <div class="ind"><div class="lbl">USD/CNH</div><div class="val">6.7528</div><span class="chg chg-dn">▼ CNH走强</span></div>
+    <div class="ind"><div class="lbl">10Y 美债</div><div class="val">4.733%</div><span class="chg chg-up">▲ +6.4bp</span></div>
+    <div class="ind"><div class="lbl">联邦基金利率</div><div class="val">3.50-3.75%</div><span class="chg chg-fl">— 第5次持平</span></div>
+  </div>
+
+  <div class="cat">🛢 大宗商品</div>
+  <div class="ind-grid">
+    <div class="ind"><div class="lbl">黄金 XAU</div><div class="val">$4,051</div><span class="chg chg-dn">▼ 周持平</span></div>
+    <div class="ind"><div class="lbl">WTI 原油</div><div class="val">$86.80</div><span class="chg chg-up">▲ 日+3.84%</span></div>
+    <div class="ind"><div class="lbl">铜 LME</div><div class="val">$13,804/吨</div><span class="chg chg-up">▲ 周+1.16%</span></div>
+  </div>
+
+  <div class="cat">🇨🇳 A股 / 港股</div>
+  <div class="ind-grid">
+    <div class="ind"><div class="lbl">沪深300</div><div class="val">4,588</div><span class="chg chg-dn">▼ 周-1.31%</span></div>
+    <div class="ind"><div class="lbl">中证1000</div><div class="val">7,494</div><span class="chg chg-up">▲ 周+1.14%</span></div>
+    <div class="ind"><div class="lbl">科创50</div><div class="val">YTD+18.2%</div><span class="chg chg-dn">▼ 周-8.46%</span></div>
+    <div class="ind"><div class="lbl">恒生科技</div><div class="val">4,829</div><span class="chg chg-dn">▼ YTD-12.9%</span></div>
+  </div>
+
+  <div class="cat">🇺🇸 美股</div>
+  <div class="ind-grid">
+    <div class="ind"><div class="lbl">标普500</div><div class="val">7,490</div><span class="chg chg-up">▲ 周+1.05%</span></div>
+    <div class="ind"><div class="lbl">纳斯达克</div><div class="val">25,374</div><span class="chg chg-up">▲ 周+1.59%</span></div>
+    <div class="ind"><div class="lbl">道琼斯</div><div class="val">52,485</div><span class="chg chg-up">▲ 周+1.04%</span></div>
+  </div>
+</div>
+
+<!-- ═══ 2 · 宏观传导链路 ═══ -->
+<div class="section">
+  <div class="s-title"><span class="n">2</span> 宏观传导链路——三条主线如何联动</div>
+
+  <!-- Chain A -->
+  <div class="chain no-break">
+    <div class="chain-hd">
+      <div class="ico ico-geo">🔥</div>
+      <h3>链路 A　中东升级 → 油价飙升 → 通胀回升 → 加息预期重燃</h3>
+      <span class="tag tg-geo">核心主线</span>
+    </div>
+    <div class="chain-bd">
+      <div class="narr">7月以来美伊冲突全面升级：美军连续空袭伊朗、伊朗扣留油轮、霍尔木兹海峡<strong>事实停航</strong>。7/31特朗普下令发动新一轮打击，美驻中东多国使馆发布撤离警告。核心逻辑：<strong>中东战火升级 → 海峡封锁 → 油价飙升(布油$91+) → 通胀预期回升 → 美联储三票反对、加息呼声升温 → 10Y美债破4.73% → 美股承压、美元矛盾(避险↑但加息预期升) → 黄金受美债收益率压制</strong>。</div>
+      <div class="flow">
+        <div class="fnode"><div class="fl">触发</div><div class="fv" style="color:var(--red)">美伊全面互袭</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">布油</div><div class="fv" style="color:var(--red)">$91+</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">通胀预期</div><div class="fv" style="color:var(--red)">↑ 回升</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">3票反对加息</div><div class="fv" style="color:var(--red)">鹰派升温</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">10Y美债</div><div class="fv" style="color:var(--red)">4.73%↑</div></div>
+      </div>
+      <div class="badges">
+        <span class="badge"><span class="bu">▲</span> 原油·能源股</span>
+        <span class="badge"><span class="bu">▲</span> 军工·航运</span>
+        <span class="badge"><span class="bd">▼</span> 航空·消费</span>
+        <span class="badge"><span class="bd">▼</span> 黄金（美债收益率压制）</span>
+        <span class="badge"><span class="bf">◆</span> 美元（避险↑ vs 经济担忧）</span>
+      </div>
+      <div class="warn-note">⚠ 本周末美以可能对伊朗能源基础设施发动"迄今最猛烈轰炸"——若落地，布油可能<strong>冲击$100+</strong>，全球通胀预期将进一步恶化。反之若出现外交斡旋突破，油价可能快速回落至$75-80。</div>
+    </div>
+  </div>
+
+  <!-- Chain B -->
+  <div class="chain no-break">
+    <div class="chain-hd">
+      <div class="ico ico-pol">💰</div>
+      <h3>链路 B　联储内部撕裂 → 政策不确定性 → 长端利率飙升 → 估值承压</h3>
+      <span class="tag tg-pol">估值锚</span>
+    </div>
+    <div class="chain-bd">
+      <div class="narr">美联储7/30会议<strong>9:3</strong>维持利率不变，但三票反对创2016年来新高。哈马克、卡什卡里、洛根均支持加息25bp，声称通胀五年超2%、拖延将付更大代价。主席沃什还考虑减少会议次数、放弃前瞻指引——加剧市场困惑。<strong>6月核心PCE环比首降</strong>为按兵不动提供底气，但中东通胀压力令短期加息预期无法完全消退。</div>
+      <div class="flow">
+        <div class="fnode"><div class="fl">美联储</div><div class="fv">9:3维持不变</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">鹰派声明</div><div class="fv" style="color:var(--red)">3票要加息</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">30Y美债</div><div class="fv" style="color:var(--red)">5.27% 07年来新高</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">折现率↑</div><div class="fv" style="color:var(--green)">成长估值↓</div></div>
+        <div class="farr">⇄</div>
+        <div class="fnode"><div class="fl">PCE降温</div><div class="fv" style="color:var(--green)">3.3% ↓</div></div>
+      </div>
+      <div class="badges">
+        <span class="badge"><span class="bd">▼</span> 科技成长估值（科创50周-8.46%）</span>
+        <span class="badge"><span class="bd">▼</span> 长久期债券价格</span>
+        <span class="badge"><span class="bu">▲</span> 银行股（NIM改善预期）</span>
+        <span class="badge"><span class="bf">◆</span> 美元（加息预期↑但DXY仍跌）</span>
+        <span class="badge"><span class="bu">▲</span> 价值/高股息（相对受益）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chain C -->
+  <div class="chain no-break">
+    <div class="chain-hd">
+      <div class="ico ico-trd">🔗</div>
+      <h3>链路 C　301关税落地 → 贸易摩擦加码 vs 磋商稳态 → A股风格极致分化</h3>
+      <span class="tag tg-trd">结构线</span>
+    </div>
+    <div class="chain-bd">
+      <div class="narr">7/23美国以"强迫劳动"301调查正式落地，对华加征<strong>12.5%</strong>关税（替代已失效的122附加费）。中方反对并保留反制权利。与此同时，中美仍在磋商300亿对等减税和投资委员会安排。核心矛盾：<strong>关税"加+减"并行</strong>——结构性产能301调查未出结果（潜在更大加码），同时双方在减税谈判中保持对话。A股风格极致分化：科技回调20%+，价值/小盘逆势走强。</div>
+      <div class="flow">
+        <div class="fnode"><div class="fl">301关税落地</div><div class="fv" style="color:var(--red)">+12.5%</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">出口压力</div><div class="fv" style="color:var(--red)">↑ 成本转嫁</div></div>
+        <div class="farr">⇄</div>
+        <div class="fnode"><div class="fl">减税磋商</div><div class="fv" style="color:var(--green)">300亿对等</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">风格分化</div><div class="fv" style="color:var(--yellow)">极致轮动</div></div>
+        <div class="farr">→</div>
+        <div class="fnode"><div class="fl">政治局定调</div><div class="fv" style="color:var(--green)">提升韧性</div></div>
+      </div>
+      <div class="badges">
+        <span class="badge"><span class="bu">▲</span> 中证1000/2000（超跌+流动性修复）</span>
+        <span class="badge"><span class="bu">▲</span> 内需消费（政策发力方向）</span>
+        <span class="badge"><span class="bd">▼</span> 科创50（7月-25.9%回调）</span>
+        <span class="badge"><span class="bf">◆</span> 人民币（贸易博弈vs美元弱）</span>
+      </div>
+      <div class="warn-note">⚠ 关注"结构性产能过剩"301调查进展（第二波加码风险），以及8月中报季对AI概念的业绩验证。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 3 · 资产分析表 ═══ -->
+<div class="section page-break">
+  <div class="s-title"><span class="n">3</span> 资产分析表</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:100px">资产</th><th style="width:90px">水平</th><th>传导链路 → 核心驱动</th><th style="width:80px">判断</th></tr></thead>
+      <tbody>
+        <tr class="tgh"><td colspan="4">💱 货币 / 汇率 / 债券</td></tr>
+        <tr><td class="an">美元指数</td><td class="lv">99.78</td><td><div class="dc"><span class="di">加息预期↑</span><span class="da">vs</span><span class="di">经济担忧+非美走强</span><span class="da">→</span><span class="di" style="color:var(--green);font-weight:600">DXY周-1.66%仍承压</span></div></td><td><span class="bt bt-dn">弱势整理</span></td></tr>
+        <tr><td class="an">USD/CNH</td><td class="lv">6.7528</td><td><div class="dc"><span class="di">DXY弱</span><span class="da">+</span><span class="di">央行引导</span><span class="da">+</span><span class="di">日元升值共振</span><span class="da">→</span><span class="di" style="color:var(--green);font-weight:600">CNH走强</span></div></td><td><span class="bt bt-dn">CNH偏强</span></td></tr>
+        <tr><td class="an">10Y 美债</td><td class="lv">4.733%</td><td><div class="dc"><span class="di">3票鹰派</span><span class="da">+</span><span class="di">中东通胀</span><span class="da">→</span><span class="di">收益率飙升</span><span class="da">|</span><span class="di" style="color:var(--yellow)">PCE降温提供上限</span></div></td><td><span class="bt bt-up">偏上行</span></td></tr>
+
+        <tr class="tgh"><td colspan="4">🛢 大宗商品</td></tr>
+        <tr><td class="an">黄金</td><td class="lv">$4,051</td><td><div class="dc"><span class="di">地缘避险↑</span><span class="da">vs</span><span class="di">美债收益率创新高↑</span><span class="da">→</span><span class="di" style="color:var(--yellow);font-weight:600">多空拉锯·周持平</span></div></td><td><span class="bt bt-fl">高位震荡</span></td></tr>
+        <tr><td class="an">WTI 原油</td><td class="lv">$86.80</td><td><div class="dc"><span class="di">美伊升级</span><span class="da">+</span><span class="di">海峡停航</span><span class="da">+</span><span class="di">周末打击预期</span><span class="da">→</span><span class="di" style="color:var(--red);font-weight:600">供给危机升温</span></div></td><td><span class="bt bt-up">偏多·高波动</span></td></tr>
+        <tr><td class="an">铜</td><td class="lv">$13,804/吨</td><td><div class="dc"><span class="di">DXY弱</span><span class="da">+</span><span class="di">高技术制造业扩张</span><span class="da">|</span><span class="di" style="color:var(--yellow)">PMI整体偏弱</span></div></td><td><span class="bt bt-fl">震荡</span></td></tr>
+
+        <tr class="tgh"><td colspan="4">🇨🇳 A股 / 港股</td></tr>
+        <tr><td class="an">沪深300</td><td class="lv">4,588</td><td><div class="dc"><span class="di">政治局提升韧性</span><span class="da">+</span><span class="di">政策底明确</span><span class="da">|</span><span class="di" style="color:var(--yellow)">3850套牢盘压力</span></div></td><td><span class="bt bt-fl">震荡磨底</span></td></tr>
+        <tr><td class="an">中证1000</td><td class="lv">7,494</td><td><div class="dc"><span class="di">科技资金轮动</span><span class="da">+</span><span class="di">超跌修复</span><span class="da">+</span><span class="di">赚钱效应回暖</span></div></td><td><span class="bt bt-up">偏多</span></td></tr>
+        <tr><td class="an">科创50</td><td class="lv">7月-25.9%</td><td><div class="dc"><span class="di">7月暴跌</span><span class="da">→</span><span class="di">估值压缩</span><span class="da">|</span><span class="di" style="color:var(--yellow)">8月中报验证+利率压力</span></div></td><td><span class="bt bt-fl">超跌反弹·待验证</span></td></tr>
+        <tr><td class="an">恒生科技</td><td class="lv">4,829</td><td><div class="dc"><span class="di">估值低位</span><span class="da">+</span><span class="di">中概涨1.47%</span><span class="da">|</span><span class="di" style="color:var(--yellow)">地缘风险压制估值</span></div></td><td><span class="bt bt-fl">低位震荡</span></td></tr>
+
+        <tr class="tgh"><td colspan="4">🇺🇸 美股</td></tr>
+        <tr><td class="an">标普500</td><td class="lv">7,490</td><td><div class="dc"><span class="di">AI财报超预期(亚马逊+15%)</span><span class="da">+</span><span class="di">7巨头撑盘</span><span class="da">|</span><span class="di" style="color:var(--yellow)">美债飙升压制估值</span></div></td><td><span class="bt bt-up">偏多·分化</span></td></tr>
+        <tr><td class="an">纳斯达克</td><td class="lv">25,374</td><td><div class="dc"><span class="di">云计算强劲</span><span class="da">+</span><span class="di">英伟达重回股王</span><span class="da">|</span><span class="di" style="color:var(--yellow)">7月-3.2%·苹果-7%分化</span></div></td><td><span class="bt bt-up">分化偏多</span></td></tr>
+        <tr><td class="an">道琼斯</td><td class="lv">52,485</td><td><div class="dc"><span class="di">月线四连涨</span><span class="da">+</span><span class="di">价值风格受益加息预期</span></div></td><td><span class="bt bt-up">偏多</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ 4 · 热点时间轴 ═══ -->
+<div class="section">
+  <div class="s-title"><span class="n">4</span> 热点时间轴（7.28 – 8.02）</div>
+  <div class="tl">
+    <div class="tli hot no-break"><div class="td">07-29 TUE</div><div class="tt">🔥 美军重启对伊空袭，结束4天短暂停火 → 链路A再升温</div><div class="tx">美军中央司令部称空袭数十个革命卫队目标。伊朗随后打击约旦、科威特、巴林美军基地，声称摧毁3架F-35。布油冲$91+。</div></div>
+    <div class="tli hot no-break"><div class="td">07-30 WED</div><div class="tt">🔥 美联储9:3维持利率不变，三票反对创2016年来新高 → 链路B启动</div><div class="tx">联邦基金利率维持3.5-3.75%连续第五次不变。哈马克、卡什卡里、洛根三人支持加息25bp。市场加息预期升温，美债遭抛售。</div></div>
+    <div class="tli no-break"><div class="td">07-31 THU</div><div class="tt">中国7月PMI降至49.2，制造业景气回落 | 6月PCE环比首降</div><div class="tx">制造业PMI 49.2%(-1.1pct)，非制造业49.0%。高技术制造业PMI 53.3%仍强。美国6月核心PCE同比3.3%、环比首降，为按兵不动提供依据。</div></div>
+    <div class="tli hot no-break"><div class="td">07-31 THU</div><div class="tt">🔥 特朗普宣布将"狠狠打击"伊朗 | 伊朗扣留两艘油轮</div><div class="tx">特朗普在内阁会议称要"打到伊朗撑不住"。美以可能周末对伊朗能源基础设施发动最猛烈轰炸。霍尔木兹海峡通行船舶从22艘降至5艘。</div></div>
+    <div class="tli no-break"><div class="td">08-01 FRI</div><div class="tt">美股V型反转：亚马逊+15%、苹果-7%极致分化 | 301关税生效</div><div class="tx">亚马逊云业务超预期暴涨，英伟达重回全球股王。苹果大跌。道指周+1.04%。强迫劳动301关税7/24正式生效，对华+12.5%。A股放量收涨，成交2.56万亿。</div></div>
+    <div class="tli no-break"><div class="td">08-01 FRI</div><div class="tt">三位鹰派官员发表声明 · 沃什考虑减少议息会议次数</div><div class="tx">哈马克/卡什卡里/洛根声明解释加息理由，称通胀5年超2%。30Y美债破5.25%创2007来新高。沃什改革引发市场公信力担忧。</div></div>
+    <div class="tli hot no-break"><div class="td">08-02 SAT</div><div class="tt">🔥 美驻中东10国使馆发安全警报，建议公民撤离</div><div class="tx">美国国务院向中东美国公民发出"考虑离开"警告。以色列官员评估特朗普"比以往更接近批准对伊重大军事打击"。市场周一开盘面临重大地缘风险敞口。</div></div>
+  </div>
+</div>
+
+<!-- ═══ 5 · 情景推演与策略 ═══ -->
+<div class="section page-break">
+  <div class="s-title"><span class="n">5</span> 情景推演与策略判断</div>
+
+  <div class="sc no-break">
+    <div class="sc-hd"><div class="si si-base">📐</div><h4>基准情景：美伊"打打停停"持续 · 联储按兵年内 · A股结构修复</h4><span class="prob">~45%</span></div>
+    <div class="sc-bd">
+      <div class="prem"><strong>前提：</strong>美伊冲突保持"有限升级"但不触及全面战争；霍尔木兹海峡间歇通航；联储年内维持利率不变但鹰派声音持续（9月加息概率<30%）；中美贸易磋商框架延续；A股政策底已明确，市场底需要时间。</div>
+      <div class="sig">
+        <div class="sib pos"><h5>利好资产</h5><ul><li>原油：供给中断溢价支撑，WTI $80-95区间</li><li>道琼斯：价值风格+能源股受益</li><li>中证1000/2000：超跌轮动+政策呵护</li><li>人民币：DXY弱+结汇需求支撑走强</li></ul></div>
+        <div class="sib mix"><h5>承压 / 分化</h5><ul><li>黄金：避险vs实际利率飙升，$3,900-4,200区间</li><li>科创50：技术面超跌待修复，但需中报验证</li><li>沪深300：3800区间磨底，上方3850套牢盘重</li><li>纳斯达克：个股极致分化，AI强者恒强</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc no-break">
+    <div class="sc-hd"><div class="si si-risk">⚠️</div><h4>风险情景：美以全面打击伊朗能源设施 · 海峡长期封锁 · 滞胀</h4><span class="prob">~35%</span></div>
+    <div class="sc-bd">
+      <div class="prem"><strong>前提：</strong>本周末美以对伊发动大规模轰炸，精准打击能源设施；霍尔木兹海峡全面封锁数周；伊朗报复以色列；布油冲$100-120+；美联储被迫9月加息；全球滞胀预期蔓延。<br><strong>链路A全面升级：</strong>海峡断航 → 布油$100+ → 全球通胀飙升 → 联储加息 → 美债10Y破5% → 全球股市暴跌。</div>
+      <div class="sig">
+        <div class="sib neg"><h5>承压资产</h5><ul><li>全球股市：标普可能回调8-12%</li><li>科创50/创业板：成长估值进一步压缩</li><li>铜/工业品：滞胀担忧压制需求</li><li>新兴市场货币：资金回流美元</li></ul></div>
+        <div class="sib pos"><h5>避险/受益</h5><ul><li>原油：WTI $100-120，能源股暴涨</li><li>黄金：恐慌情绪或冲$4,300+</li><li>美元：避险回流DXY至102+</li><li>军工/航运：战时溢价</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc no-break">
+    <div class="sc-hd"><div class="si si-bull">🚀</div><h4>乐观情景：美伊外交突破 · 油价暴跌 · 联储转鸽 · 全球Risk-on</h4><span class="prob">~20%</span></div>
+    <div class="sc-bd">
+      <div class="prem"><strong>前提：</strong>巴基斯坦/卡塔尔斡旋成功，美伊达成新停火协议；霍尔木兹海峡恢复正常通航；油价回$70-75；通胀预期骤降；联储鹰派声音消退，市场定价年内降息回归；中美减税磋商落地。</div>
+      <div class="sig">
+        <div class="sib pos"><h5>全面受益</h5><ul><li>科创50：超跌+利率预期↓=强力反弹</li><li>纳斯达克/标普500：冲击新高</li><li>恒生科技：估值修复+风险偏好回升</li><li>铜/工业品：需求预期+弱美元共振</li></ul></div>
+        <div class="sib neg"><h5>相对承压</h5><ul><li>原油：地缘溢价消失回$70-75</li><li>美元：DXY跌破98</li><li>军工：溢价消退</li><li>高股息/防御：风格切回成长</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict no-break">
+    <h4>📋 综合判断：基准情景下各资产倾向</h4>
+    <div class="vg">
+      <div class="vi"><span class="vn">美元指数</span><span class="vc vc-dn">弱势整理</span></div>
+      <div class="vi"><span class="vn">USD/CNH</span><span class="vc vc-dn">CNH偏强</span></div>
+      <div class="vi"><span class="vn">10Y美债</span><span class="vc vc-up">偏上行</span></div>
+      <div class="vi"><span class="vn">黄金</span><span class="vc vc-fl">高位震荡</span></div>
+      <div class="vi"><span class="vn">WTI原油</span><span class="vc vc-up">偏多★</span></div>
+      <div class="vi"><span class="vn">铜</span><span class="vc vc-fl">震荡</span></div>
+      <div class="vi"><span class="vn">沪深300</span><span class="vc vc-fl">震荡磨底</span></div>
+      <div class="vi"><span class="vn">中证1000</span><span class="vc vc-up">偏多</span></div>
+      <div class="vi"><span class="vn">科创50</span><span class="vc vc-fl">超跌反弹·待验证</span></div>
+      <div class="vi"><span class="vn">恒生科技</span><span class="vc vc-fl">低位震荡</span></div>
+      <div class="vi"><span class="vn">纳斯达克</span><span class="vc vc-up">分化偏多</span></div>
+      <div class="vi"><span class="vn">道琼斯</span><span class="vc vc-up">偏多</span></div>
+      <div class="vi"><span class="vn">标普500</span><span class="vc vc-up">偏多·分化</span></div>
+    </div>
+    <div class="vnote">★ = 地缘升级下确定性最强的方向 | 核心变量：本周末美以对伊打击力度 → 海峡通航恢复时间决定全局方向 | 二级变量：8月中报季科技业绩验证、美联储9月会议鹰鸽倾向</div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>本报告基于公开市场数据与新闻资讯整理，仅供参考，不构成投资建议</p>
+  <p style="margin-top:4px">Generated by <span>WorkBuddy</span> · 2026-08-02 08:50 CST</p>
+</div>
+
+</body>
+</html>
