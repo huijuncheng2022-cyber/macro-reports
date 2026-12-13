@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏观形势分析报告 · 2026-12-13</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-sub: #f7f8fa;
+    --border: #e2e5ea;
+    --text: #1a1a2e;
+    --text-sub: #5a5f72;
+    --text-muted: #9096a6;
+    --blue: #2563eb;
+    --blue-light: #eff4ff;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --yellow: #ca8a04;
+    --yellow-light: #fefce8;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --orange: #c2410c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px 40px; }
+
+  /* ── Header ── */
+  .header {
+    max-width: 880px; margin: 0 auto;
+    padding: 44px 28px 22px;
+    border-bottom: 2px solid var(--text);
+  }
+  .header h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; }
+  .header .sub {
+    font-size: 10px; color: var(--text-muted); letter-spacing: 3.5px;
+    margin-top: 5px; font-weight: 600; text-transform: uppercase;
+  }
+  .header .date {
+    font-size: 12px; color: var(--text-sub); margin-top: 12px;
+    font-family: 'SF Mono', ui-monospace, monospace;
+  }
+  .header .date b { color: var(--blue); font-weight: 600; }
+
+  /* ── TL;DR ── */
+  .tldr {
+    margin-top: 22px; padding: 16px 18px;
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px; color: var(--text-sub); line-height: 1.8;
+    break-inside: avoid;
+  }
+  .tldr strong { color: var(--text); font-weight: 700; }
+  .tldr .k { color: var(--blue); font-weight: 700; }
+
+  /* ── Section ── */
+  .section { margin-top: 34px; }
+  .s-title {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 16px; font-weight: 700;
+    padding-bottom: 9px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    break-after: avoid;
+  }
+  .s-title .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 23px; height: 23px; background: var(--blue); color: #fff;
+    font-size: 12px; font-weight: 700; border-radius: 5px; flex-shrink: 0;
+  }
+  .s-title .en {
+    margin-left: auto; font-size: 9px; letter-spacing: 2px;
+    color: var(--text-muted); font-weight: 600;
+  }
+
+  /* ── Indicators ── */
+  .cat {
+    font-size: 10px; font-weight: 700; color: var(--text-muted);
+    letter-spacing: 2px; margin: 14px 0 7px 2px;
+  }
+  .cat:first-of-type { margin-top: 0; }
+  .ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ind {
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 7px; padding: 10px 12px; break-inside: avoid;
+  }
+  .ind .lbl { font-size: 10.5px; color: var(--text-muted); }
+  .ind .val {
+    font-size: 16.5px; font-weight: 700;
+    font-family: 'SF Mono', ui-monospace, monospace;
+    margin: 2px 0 3px; letter-spacing: -0.3px;
+  }
+  .ind .chg {
+    display: inline-block; font-size: 10.5px;
+    font-family: 'SF Mono', ui-monospace, monospace;
+    padding: 1px 6px; border-radius: 3px; font-weight: 600;
+  }
+  .chg-up { background: var(--red-light); color: var(--red); }
+  .chg-dn { background: var(--green-light); color: var(--green); }
+  .chg-fl { background: var(--yellow-light); color: var(--yellow); }
+
+  /* ── Chain ── */
+  .chain {
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 9px; margin-bottom: 15px; overflow: hidden;
+    break-inside: avoid;
+  }
+  .chain-hd {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 16px; border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .chain-hd .ico {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .ico-geo { background: var(--red-light); }
+  .ico-pol { background: var(--blue-light); }
+  .ico-trd { background: var(--purple-light); }
+  .chain-hd h3 { font-size: 13px; font-weight: 700; line-height: 1.5; }
+  .chain-hd .tag {
+    margin-left: auto; font-size: 9.5px; padding: 2px 7px;
+    border-radius: 3px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+  }
+  .tg-geo { background: var(--red-light); color: var(--red); }
+  .tg-pol { background: var(--blue-light); color: var(--blue); }
+  .tg-trd { background: var(--purple-light); color: var(--purple); }
+
+  .chain-bd { padding: 13px 16px; }
+  .narr { font-size: 12.5px; color: var(--text-sub); line-height: 1.85; margin-bottom: 12px; }
+  .narr strong { color: var(--text); font-weight: 600; }
+  .narr .hi-r { color: var(--red); font-weight: 600; }
+  .narr .hi-g { color: var(--green); font-weight: 600; }
+
+  .flow { display: flex; align-items: stretch; flex-wrap: wrap; margin: 11px 0 4px; }
+  .fnode {
+    flex: 1 1 0; min-width: 76px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 5px; padding: 6px 5px;
+    text-align: center;
+  }
+  .fnode .fl { font-size: 9.5px; color: var(--text-muted); line-height: 1.3; }
+  .fnode .fv {
+    font-size: 11px; font-weight: 700; margin-top: 1px;
+    font-family: 'SF Mono', ui-monospace, monospace; line-height: 1.3;
+  }
+  .farr {
+    display: flex; align-items: center; justify-content: center;
+    width: 20px; flex-shrink: 0; color: var(--text-muted); font-size: 12px;
+  }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; padding: 3px 8px; border-radius: 4px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text-sub);
+  }
+  .badge .bu { color: var(--red); font-weight: 700; }
+  .badge .bd { color: var(--green); font-weight: 700; }
+  .badge .bf { color: var(--yellow); font-weight: 700; }
+
+  .warn-note {
+    margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 11.5px; color: var(--orange); line-height: 1.7;
+  }
+  .warn-note strong { color: var(--red); font-weight: 700; }
+  .warn-note b { color: var(--text); font-weight: 600; }
+
+  /* ── Table ── */
+  .tw { border-radius: 7px; border: 1px solid var(--border); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
+  thead th {
+    background: var(--bg-sub); padding: 9px 10px; text-align: left;
+    font-weight: 700; font-size: 10px; color: var(--text-sub);
+    border-bottom: 2px solid var(--border); letter-spacing: 0.5px;
+  }
+  tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { break-inside: avoid; }
+  .tgh td {
+    background: var(--blue-light); font-weight: 700; font-size: 10px;
+    color: var(--blue); letter-spacing: 1.5px; padding: 5px 10px;
+  }
+  .an { font-weight: 700; }
+  .lv { font-family: 'SF Mono', ui-monospace, monospace; font-weight: 600; white-space: nowrap; }
+  .bt {
+    display: inline-block; padding: 1px 7px; border-radius: 3px;
+    font-size: 9.5px; font-weight: 700; white-space: nowrap;
+  }
+  .bt-up { background: var(--red-light); color: var(--red); }
+  .bt-dn { background: var(--green-light); color: var(--green); }
+  .bt-fl { background: var(--yellow-light); color: var(--yellow); }
+  .dc { font-size: 10.5px; color: var(--text-sub); line-height: 1.75; }
+  .dc .da { color: var(--text-muted); font-size: 9px; margin: 0 3px; }
+
+  /* ── Timeline ── */
+  .tl { position: relative; padding-left: 22px; }
+  .tl::before {
+    content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--border);
+  }
+  .tli {
+    position: relative; margin-bottom: 11px; padding: 9px 13px;
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 6px; break-inside: avoid;
+  }
+  .tli:last-child { margin-bottom: 0; }
+  .tli::before {
+    content: ''; position: absolute; left: -21px; top: 13px;
+    width: 8px; height: 8px; background: var(--blue);
+    border-radius: 50%; border: 2px solid var(--bg);
+  }
+  .tli.hot { border-left: 3px solid var(--red); }
+  .tli.hot::before { background: var(--red); }
+  .tli .td {
+    font-size: 10px; color: var(--blue);
+    font-family: 'SF Mono', ui-monospace, monospace;
+    margin-bottom: 1px; font-weight: 600;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tli .td .lk {
+    background: var(--blue-light); color: var(--blue);
+    padding: 0 5px; border-radius: 2px; font-size: 9px; letter-spacing: 0.5px;
+  }
+  .tli.hot .td .lk { background: var(--red-light); color: var(--red); }
+  .tli .tt { font-size: 12.5px; font-weight: 700; margin-bottom: 2px; }
+  .tli .tx { font-size: 11.5px; color: var(--text-sub); line-height: 1.65; }
+
+  /* ── Scenarios ── */
+  .sc {
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 9px; margin-bottom: 12px; overflow: hidden;
+    break-inside: avoid;
+  }
+  .sc-hd {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 15px; border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .sc-hd .si {
+    width: 26px; height: 26px; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .si-base { background: var(--blue-light); }
+  .si-risk { background: var(--red-light); }
+  .si-bull { background: var(--green-light); }
+  .sc-hd h4 { font-size: 13px; font-weight: 700; }
+  .sc-hd .prob {
+    margin-left: auto; font-size: 10.5px;
+    font-family: 'SF Mono', ui-monospace, monospace;
+    padding: 2px 8px; border-radius: 3px; border: 1px solid var(--border);
+    color: var(--text-sub); font-weight: 600; white-space: nowrap;
+  }
+  .sc-bd { padding: 13px 15px; }
+  .sc-bd .prem { font-size: 11.5px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.75; }
+  .sc-bd .prem strong { color: var(--text); }
+  .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sib { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 9px 11px; }
+  .sib h5 {
+    font-size: 9.5px; color: var(--text-muted); font-weight: 700;
+    margin-bottom: 5px; letter-spacing: 1.2px;
+  }
+  .sib ul { list-style: none; }
+  .sib li { font-size: 11px; color: var(--text-sub); padding: 1.5px 0 1.5px 12px; position: relative; line-height: 1.5; }
+  .sib li::before { position: absolute; left: 0; font-weight: 700; font-size: 9px; top: 3px; }
+  .sib.pos li::before { content: '\25B2'; color: var(--red); }
+  .sib.neg li::before { content: '\25BC'; color: var(--green); }
+
+  .verdict {
+    margin-top: 15px; padding: 15px 17px;
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 9px; break-inside: avoid;
+  }
+  .verdict h4 { font-size: 13px; font-weight: 700; margin-bottom: 11px; }
+  .vg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 640px) { .vg { grid-template-columns: repeat(2, 1fr); } }
+  .vi {
+    display: flex; align-items: center; gap: 6px; font-size: 11px;
+    padding: 6px 10px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 5px;
+  }
+  .vi .vn { color: var(--text-sub); }
+  .vi .vc { font-weight: 800; margin-left: auto; font-size: 10.5px; white-space: nowrap; }
+  .vc-up { color: var(--red); }
+  .vc-dn { color: var(--green); }
+  .vc-fl { color: var(--yellow); }
+  .vnote {
+    margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 11px; color: var(--text-muted); line-height: 1.7;
+  }
+  .vnote b { color: var(--text); font-weight: 600; }
+
+  .footer {
+    text-align: center; padding: 22px 0 0; margin-top: 34px;
+    border-top: 1px solid var(--border);
+    font-size: 10.5px; color: var(--text-muted); line-height: 1.9;
+  }
+  .footer span { color: var(--blue); font-weight: 600; }
+
+  /* ── Print ── */
+  .no-break { break-inside: avoid; }
+  .page-break { break-before: page; }
+  @media print {
+    .wrap { max-width: none; padding: 0; }
+    .header { max-width: none; padding: 0 0 18px; }
+    .chain, .sc, .tli, .ind, .verdict, .tw { break-inside: avoid; }
+    body { font-size: 11pt; }
+  }
+  @media (max-width: 700px) {
+    .ind-grid { grid-template-columns: repeat(2, 1fr); }
+    .sig { grid-template-columns: 1fr; }
+    .header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>宏观形势分析报告</h1>
+  <div class="sub">Macro Landscape Briefing</div>
+  <div class="date">2026-12-13 SUN · 数据截至 12.11 收盘 · 覆盖 12.07–12.13</div>
+</div>
+
+<div class="wrap">
+
+  <div class="tldr">
+    <strong>一句话总结：</strong>美联储用一份「近乎全票」的鹰派点阵图终结了市场对2027年降息的幻想——<strong>17/18名官员预计明年继续加息</strong>，中位利率上修50bp至4.6%。但真正决定本周资产价格的不是加息本身，而是两个反向力量同时出现：<span class="k">油价周五暴跌6%</span>（以色列政权更迭 + 供应过剩）压低了通胀预期，<span class="k">AI新云融资链断裂</span>则击穿了成长股的估值地基。美元七连涨、黄金-3.9%、比特币九连跌、纳指周跌2.4%——这是一次典型的<strong>「紧缩交易 + 信用重估」双杀</strong>。而中国走出的是另一条路：中央经济工作会议把政策重心从「补贴驱动」移向「居民增收驱动」，A股内需主线逆势走强。
+  </div>
+
+  <!-- ═══ 1 · 关键指标速览 ═══ -->
+  <div class="section no-break">
+    <div class="s-title"><span class="n">1</span>关键指标速览<span class="en">SNAPSHOT</span></div>
+
+    <div class="cat">货币 / 汇率 / 债券</div>
+    <div class="ind-grid">
+      <div class="ind"><div class="lbl">美元指数 DXY</div><div class="val">105.51</div><span class="chg chg-up">周 +0.58% · 七连涨</span></div>
+      <div class="ind"><div class="lbl">USD/CNH</div><div class="val">6.6832</div><span class="chg chg-dn">人民币 -89bp</span></div>
+      <div class="ind"><div class="lbl">10Y 美债</div><div class="val">4.911%</div><span class="chg chg-dn">-3.6bp（周四）</span></div>
+      <div class="ind"><div class="lbl">联邦基金利率</div><div class="val">4.00–4.25%</div><span class="chg chg-up">12/10 加息25bp</span></div>
+    </div>
+
+    <div class="cat">大宗商品</div>
+    <div class="ind-grid">
+      <div class="ind"><div class="lbl">现货黄金</div><div class="val">$3,682</div><span class="chg chg-dn">▼ 单日 -3.92%</span></div>
+      <div class="ind"><div class="lbl">WTI 原油</div><div class="val">$77.20</div><span class="chg chg-dn">▼ 周五 -5.75%</span></div>
+      <div class="ind"><div class="lbl">布伦特原油</div><div class="val">$84.77</div><span class="chg chg-dn">▼ 周五 -6.00%</span></div>
+      <div class="ind"><div class="lbl">铜 LME</div><div class="val">$12,112</div><span class="chg chg-dn">▼ 单日 -1.98%</span></div>
+    </div>
+
+    <div class="cat">A股 / 港股</div>
+    <div class="ind-grid">
+      <div class="ind"><div class="lbl">沪深300</div><div class="val">3,989.75</div><span class="chg chg-dn">▼ 周五 -0.68%</span></div>
+      <div class="ind"><div class="lbl">中证1000</div><div class="val">6,135.91</div><span class="chg chg-dn">▼ 周五 -0.84%</span></div>
+      <div class="ind"><div class="lbl">科创50</div><div class="val">1,347.97</div><span class="chg chg-dn">▼ 周五 -2.82%</span></div>
+      <div class="ind"><div class="lbl">恒生科技</div><div class="val">3,560.25</div><span class="chg chg-up">▲ 周五 +0.31%</span></div>
+    </div>
+
+    <div class="cat">美股</div>
+    <div class="ind-grid">
+      <div class="ind"><div class="lbl">标普500</div><div class="val">7,066.17</div><span class="chg chg-dn">▼ 周 -3.16%</span></div>
+      <div class="ind"><div class="lbl">纳斯达克</div><div class="val">23,587.96</div><span class="chg chg-dn">▼ 周 -2.4%</span></div>
+      <div class="ind"><div class="lbl">道琼斯</div><div class="val">48,993.88</div><span class="chg chg-dn">▼ 周 -3.48%</span></div>
+      <div class="ind"><div class="lbl">费城半导体</div><div class="val">-2.08%</div><span class="chg chg-fl">周线 · 周五 +4.2%</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ 2 · 传导链路 ═══ -->
+  <div class="section">
+    <div class="s-title"><span class="n">2</span>宏观传导链路——三条主线如何联动<span class="en">TRANSMISSION</span></div>
+
+    <!-- Chain A -->
+    <div class="chain no-break">
+      <div class="chain-hd">
+        <div class="ico ico-pol">◆</div>
+        <h3>链路 A（触发层）　鹰派点阵图 → 实际利率高企 → 美元七连涨 → 全球风险资产杀估值</h3>
+        <span class="tag tg-pol">核心主线</span>
+      </div>
+      <div class="chain-bd">
+        <div class="narr">
+          12月9日FOMC以<strong>12:0全票</strong>加息25bp至4.00–4.25%，为三个月内第二次、年内第二次加息。加息本身早被定价（会前概率94.9%），真正砸盘的是点阵图：18名提交预测的官员中<span class="hi-r">17人预计2027年继续加息</span>——9人看两次（+50bp）、8人看三次（+75bp），仅1人预计降息。2027年底利率中位值从4.1%<strong>上修50bp至4.6%</strong>，长期中性利率从3.2%升至3.4%。核心PCE预测上调至2.7%，通胀回归2%的时点被推迟到<strong>2029年</strong>。
+          <br><br>
+          沃什（Kevin Warsh）在发布会上定调「通胀仍然过高」，11月核心CPI同比<strong>2.9%创2025年9月以来新高</strong>为鹰派提供了数据背书。10月声明中「积累更多信息」的措辞被替换为「今天的政策行动将有助于…」——《华尔街日报》Timiraos 称之为「为一场更持久的抗通胀之战做准备」。市场随即把1月加息概率推高至<strong>82.7%</strong>（CME）。美元指数创2025年5月以来最大单周涨幅并实现<strong>七连涨</strong>，周四触及105.68的21个月高位。
+        </div>
+        <div class="flow">
+          <div class="fnode"><div class="fl">11月核心CPI</div><div class="fv" style="color:var(--red)">2.9%</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">FOMC 12:0</div><div class="fv" style="color:var(--red)">加息至4.25%</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">点阵图2027</div><div class="fv" style="color:var(--red)">4.6% (+50bp)</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">1月加息概率</div><div class="fv" style="color:var(--red)">82.7%</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">美元指数</div><div class="fv" style="color:var(--red)">105.51 · 七连涨</div></div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="bu">▲</span> 美元指数（21个月新高）</span>
+          <span class="badge"><span class="bu">▲</span> 短端美债收益率</span>
+          <span class="badge"><span class="bd">▼</span> 高估值成长股（纳指周-2.4%）</span>
+          <span class="badge"><span class="bd">▼</span> 黄金（实际利率上行）</span>
+          <span class="badge"><span class="bd">▼</span> 离岸人民币（6.6832）</span>
+          <span class="badge"><span class="bf">◆</span> 长端反而下行（避险买盘）</span>
+        </div>
+        <div class="warn-note">
+          <strong>反转条件：</strong>① 1月非农若连续第二个月负增长，点阵图的加息路径将失去就业支撑；② 若10Y美债重新站上<b>5.0%</b>，则「短端紧、长端也紧」的杀估值会被放大为股债双杀；③ 目前2Y（4.756%）与10Y（4.911%）利差仅15bp，曲线极度平坦，一旦倒挂加深则衰退交易会压过通胀交易。
+        </div>
+      </div>
+    </div>
+
+    <!-- Chain B -->
+    <div class="chain no-break">
+      <div class="chain-hd">
+        <div class="ico ico-geo">◆</div>
+        <h3>链路 B（对冲层）　以色列政权更迭 → 中东风险溢价蒸发 → 油价单日-6% → 通胀预期降温 → 成长股超跌反弹</h3>
+        <span class="tag tg-geo">反向对冲</span>
+      </div>
+      <div class="chain-bd">
+        <div class="narr">
+          这是本周最像「剧情反转」的一条链。12月10日晚，<strong>以色列第38届政府宣誓就职，艾森科特出任总理，内塔尼亚胡下台</strong>。市场迅速解读为新总理将收敛前任频繁呼吁重启对伊打击的立场——自3月以来支撑油价的<strong>地缘风险溢价被一次性抽走</strong>。周五WTI重挫5.75%至77.20美元、布伦特跌6.0%至84.77美元，盘中最大跌幅一度超7%，双双创8月以来新低。
+          <br><br>
+          讽刺的是，霍尔木兹海峡的袭击并未停止（12月11日又有一艘油轮被不明发射物击中，12月4日以来阿曼湾已有五艘遇袭），但市场选择了交易<strong>基本面过剩</strong>而非地缘风险：IEA预计全球石油市场四季度恢复供应过剩，EIA上调2026年供给至1.017亿桶/日，沙特阿美把1月对亚洲售价下调至<strong>数十年来最低</strong>。这条链的价值在于它<strong>反向削弱了链路A</strong>——油价跳水带动通胀预期回落，直接给对利率最敏感的AI成长股提供了超跌反弹的理由：周五纳指+1.09%、费城半导体+4.2%、美光+7%。
+        </div>
+        <div class="flow">
+          <div class="fnode"><div class="fl">以色列新政府</div><div class="fv" style="color:var(--green)">12/10 就职</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">地缘溢价</div><div class="fv" style="color:var(--green)">蒸发</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">WTI</div><div class="fv" style="color:var(--green)">77.20 (-5.75%)</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">通胀预期</div><div class="fv" style="color:var(--green)">回落</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">AI成长股</div><div class="fv" style="color:var(--red)">超跌反弹</div></div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="bd">▼</span> WTI / 布伦特（8月来新低）</span>
+          <span class="badge"><span class="bd">▼</span> 能源板块（标普能源周五-4.85%）</span>
+          <span class="badge"><span class="bu">▲</span> 费城半导体（周五+4.2%）</span>
+          <span class="badge"><span class="bu">▲</span> 航空 / 交运成本受益</span>
+          <span class="badge"><span class="bf">◆</span> 俄罗斯财政与油价联动</span>
+        </div>
+        <div class="warn-note">
+          <strong>反转条件：</strong>① 海峡再现重大袭击或布雷事件，风险溢价会以更陡的斜率回归（当前做空油价的仓位极其拥挤）；② 新政府若在两周内转向强硬，地缘折价将被证伪；③ 需注意这条链对通胀的缓解是<b>一次性水平效应</b>而非趋势性，无法改变核心CPI 2.9%的服务业黏性。
+        </div>
+      </div>
+    </div>
+
+    <!-- Chain C -->
+    <div class="chain no-break">
+      <div class="chain-hd">
+        <div class="ico ico-trd">◆</div>
+        <h3>链路 C（结构层）　中央经济工作会议「积极有为」 ↔ 美国 301+芯片法案双压 → 中美政策错位 → 内需定价 vs 科技承压</h3>
+        <span class="tag tg-trd">结构分化</span>
+      </div>
+      <div class="chain-bd">
+        <div class="narr">
+          12月9–10日中央经济工作会议部署2027年工作，宏观政策表述从「更加积极有为」调整为<strong>「积极有为」</strong>——去掉「更加」，加回「有效」。这不是转向收紧，而是<strong>从「加量」转向「提效」</strong>：财政保持「适当的赤字、债务规模和支出强度」，货币明确「适度宽松」「综合运用降准降息」。最关键的结构性变化是扩大内需的抓手：从<strong>补贴驱动转向居民增收驱动</strong>，制定实施促进居民增收的政策措施，培育银发经济、体验消费、文旅康养、家政服务。这解释了周五A股的反差——在隔夜美股暴跌3%的背景下，酒店餐饮、零售、旅游景区、影视院线领涨，食品饮料与粮食产业链走强，而贵金属、半导体、电子化学品、稀土垫底。
+          <br><br>
+          美国一侧则是三线加压：11月25日USTR发布「产能过剩」301调查拟议措施，对含中国在内<strong>14个经济体</strong>加征关税，中国商品税率或提至20%、谈判破裂则至40%；国会拟于数日内通过法案限制先进芯片对华出口（涉及英伟达、ASML），北京已警告将反制；中方对美两项贸易壁垒调查期限延长至<strong>12月27日</strong>。缓冲垫是贸易休战：特朗普12月10日称将延长休战期、中国增购大豆，现行休战原定<strong>2027年1月10日</strong>到期，习近平将于12月13–16日赴迈阿密G20峰会与特朗普第四次会面——这是下周最大的单一变量。
+        </div>
+        <div class="flow">
+          <div class="fnode"><div class="fl">中经会</div><div class="fv" style="color:var(--red)">居民增收驱动</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">A股结构</div><div class="fv" style="color:var(--red)">内需/消费占优</div></div>
+          <div class="farr">↔</div>
+          <div class="fnode"><div class="fl">301+芯片法案</div><div class="fv" style="color:var(--green)">科技承压</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">G20 习特会</div><div class="fv" style="color:var(--yellow)">12/13-16</div></div>
+          <div class="farr">→</div>
+          <div class="fnode"><div class="fl">休战延期?</div><div class="fv" style="color:var(--yellow)">1/10 到期</div></div>
+        </div>
+        <div class="badges">
+          <span class="badge"><span class="bu">▲</span> 大消费 / 零售 / 餐饮旅游</span>
+          <span class="badge"><span class="bu">▲</span> 医疗器械（集采出清）</span>
+          <span class="badge"><span class="bu">▲</span> 恒生科技（周五+0.31%）</span>
+          <span class="badge"><span class="bd">▼</span> A股半导体 / 电子化学品</span>
+          <span class="badge"><span class="bd">▼</span> 贵金属股（金价-3.9%传导）</span>
+          <span class="badge"><span class="bf">◆</span> 稀土（双向博弈筹码）</span>
+        </div>
+        <div class="warn-note">
+          <strong>反转条件：</strong>① G20 若未能明确延长休战，1月10日将直面关税跳升，出口链与恒生科技首当其冲；② 若芯片法案快速落地且无豁免，国产替代主题会从「情绪」转为「订单」；③ 注意 A股当前是<b>政策定价</b>而非流动性定价——沪深京成交1.72万亿放量461亿，但科创50仍跌2.82%，说明增量资金只进内需、不进成长。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 3 · 资产分析表 ═══ -->
+  <div class="section page-break">
+    <div class="s-title"><span class="n">3</span>资产分析表——谁被哪条链路定价<span class="en">ASSET MAP</span></div>
+    <div class="tw">
+      <table>
+        <colgroup>
+          <col style="width:19%"><col style="width:15%"><col style="width:50%"><col style="width:16%">
+        </colgroup>
+        <thead>
+          <tr><th>资产</th><th>近期水平</th><th>传导链路 → 核心驱动</th><th>倾向判断</th></tr>
+        </thead>
+        <tbody>
+          <tr class="tgh"><td colspan="4">货币 / 汇率 / 债券</td></tr>
+          <tr>
+            <td class="an">美元指数</td>
+            <td class="lv">105.51</td>
+            <td class="dc">点阵图鹰派<span class="da">→</span>1月加息82.7%<span class="da">→</span>美欧利差走阔<span class="da">→</span>七连涨、21个月新高</td>
+            <td><span class="bt bt-up">强 · 偏多</span></td>
+          </tr>
+          <tr>
+            <td class="an">USD/CNH</td>
+            <td class="lv">6.6832</td>
+            <td class="dc">美元走强<span class="da">→</span>中间价承压<span class="da">→</span>但中经会「汇率基本稳定」定调构成政策底<span class="da">→</span>窄幅偏弱</td>
+            <td><span class="bt bt-fl">震荡偏弱</span></td>
+          </tr>
+          <tr>
+            <td class="an">10Y 美债</td>
+            <td class="lv">4.911%</td>
+            <td class="dc">短端被加息推高<span class="da">→</span>但股市暴跌触发避险买盘<span class="da">→</span>长端反向下行3.6bp<span class="da">→</span>曲线极度平坦</td>
+            <td><span class="bt bt-fl">高位震荡</span></td>
+          </tr>
+          <tr>
+            <td class="an">30Y 美债</td>
+            <td class="lv">5.286%</td>
+            <td class="dc">期限溢价 + 财政赤字扩张<span class="da">→</span>5%以上为「不舒服区间」<span class="da">→</span>压制全球长久期资产估值</td>
+            <td><span class="bt bt-up">收益率偏上</span></td>
+          </tr>
+
+          <tr class="tgh"><td colspan="4">大宗商品</td></tr>
+          <tr>
+            <td class="an">现货黄金</td>
+            <td class="lv">$3,682</td>
+            <td class="dc">实际利率上行<span class="da">→</span>持有成本抬升<span class="da">→</span>单日-3.92%<span class="da">→</span>但周五自低位反弹近$100，避险买盘托底</td>
+            <td><span class="bt bt-dn">承压 · 弱</span></td>
+          </tr>
+          <tr>
+            <td class="an">WTI 原油</td>
+            <td class="lv">$77.20</td>
+            <td class="dc">以色列政权更迭<span class="da">→</span>地缘溢价蒸发<span class="da">→</span>叠加IEA四季度过剩<span class="da">→</span>单日-5.75%，8月来新低</td>
+            <td><span class="bt bt-dn">弱 · 偏空</span></td>
+          </tr>
+          <tr>
+            <td class="an">LME 铜</td>
+            <td class="lv">$12,112</td>
+            <td class="dc">美元走强压制商品<span class="da">→</span>但AI数据中心电力与电网投资构成结构性需求<span class="da">→</span>金融属性与商品属性背离</td>
+            <td><span class="bt bt-fl">高位震荡</span></td>
+          </tr>
+
+          <tr class="tgh"><td colspan="4">A股 / 港股</td></tr>
+          <tr>
+            <td class="an">沪深300</td>
+            <td class="lv">3,989.75</td>
+            <td class="dc">外盘暴跌传导<span class="da">→</span>低开<span class="da">→</span>中经会内需定调对冲<span class="da">→</span>午后回升，仅跌0.68%，显著抗跌</td>
+            <td><span class="bt bt-fl">相对抗跌</span></td>
+          </tr>
+          <tr>
+            <td class="an">中证1000</td>
+            <td class="lv">6,135.91</td>
+            <td class="dc">小微盘占优（中证2000逆势+0.05%）<span class="da">→</span>存量资金博弈下的结构性抱团<span class="da">→</span>流动性溢价</td>
+            <td><span class="bt bt-fl">震荡偏强</span></td>
+          </tr>
+          <tr>
+            <td class="an">科创50</td>
+            <td class="lv">1,347.97</td>
+            <td class="dc">费半周四暴跌<span class="da">→</span>半导体情绪传导<span class="da">→</span>叠加芯片法案风险<span class="da">→</span>单日-2.82%，全市场最弱</td>
+            <td><span class="bt bt-dn">承压 · 弱</span></td>
+          </tr>
+          <tr>
+            <td class="an">恒生科技</td>
+            <td class="lv">3,560.25</td>
+            <td class="dc">半导体权重拖累<span class="da">→</span>但大模型（MiniMax+22%、智谱+5%）与汽车（蔚来+8%、吉利+7%）接力<span class="da">→</span>逆势+0.31%</td>
+            <td><span class="bt bt-up">结构性强</span></td>
+          </tr>
+
+          <tr class="tgh"><td colspan="4">美股</td></tr>
+          <tr>
+            <td class="an">纳斯达克</td>
+            <td class="lv">23,587.96</td>
+            <td class="dc">高估值对利率极敏感<span class="da">→</span>周四-3.03%<span class="da">→</span>油价跳水缓解通胀预期<span class="da">→</span>周五+1.09%，全周仍-2.4%</td>
+            <td><span class="bt bt-fl">高波动</span></td>
+          </tr>
+          <tr>
+            <td class="an">标普500</td>
+            <td class="lv">7,066.17</td>
+            <td class="dc">能源板块-4.85%拖累<span class="da">→</span>科技+1.21%对冲<span class="da">→</span>十一大板块六涨五跌，周-3.16%</td>
+            <td><span class="bt bt-dn">回调中</span></td>
+          </tr>
+          <tr>
+            <td class="an">道琼斯</td>
+            <td class="lv">48,993.88</td>
+            <td class="dc">价值股占比高<span class="da">→</span>周四暴跌1586点(-3.13%)<span class="da">→</span>对利率与油价双重敏感<span class="da">→</span>周-3.48%，三大指数最弱</td>
+            <td><span class="bt bt-dn">弱 · 偏空</span></td>
+          </tr>
+          <tr class="tgh"><td colspan="4">加密资产</td></tr>
+          <tr>
+            <td class="an">比特币</td>
+            <td class="lv">$46,780</td>
+            <td class="dc">后量子密码算法弱点披露<span class="da">→</span>底层信任重估<span class="da">→</span>九连跌，较高点-63%<span class="da">→</span>与黄金同步失去避险属性</td>
+            <td><span class="bt bt-dn">极弱</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 4 · 热点时间轴 ═══ -->
+  <div class="section">
+    <div class="s-title"><span class="n">4</span>热点时间轴 · 12.07–12.13<span class="en">TIMELINE</span></div>
+    <div class="tl">
+      <div class="tli hot">
+        <div class="td">12.09 <span class="lk">链路A</span></div>
+        <div class="tt">FOMC 12:0 全票加息25bp至4.00–4.25%，点阵图「翻转」</div>
+        <div class="tx">17/18名官员预计2027年加息，中位利率上修50bp至4.6%，核心PCE预测升至2.7%，通胀回归2%推迟至2029年。</div>
+      </div>
+      <div class="tli hot">
+        <div class="td">12.09–10 <span class="lk">链路C</span></div>
+        <div class="tt">中央经济工作会议召开，定调「积极有为」宏观政策</div>
+        <div class="tx">财政「更加积极有效」、货币「适度宽松」并明确降准降息；扩大内需抓手从补贴驱动转向居民增收驱动，培育银发经济、体验消费、文旅康养。</div>
+      </div>
+      <div class="tli hot">
+        <div class="td">12.10 <span class="lk">链路B</span></div>
+        <div class="tt">以色列第38届政府就职，艾森科特任总理</div>
+        <div class="tx">内塔尼亚胡下台，市场预期新政府收敛对伊强硬立场，自3月以来支撑油价的地缘风险溢价被一次性抽走。</div>
+      </div>
+      <div class="tli hot">
+        <div class="td">12.10 <span class="lk">链路A·B</span></div>
+        <div class="tt">全球风险资产「黑色星期四」</div>
+        <div class="tx">道指暴跌1586点(-3.13%)、标普-2.91%、纳指-3.03%；黄金-3.92%、白银-8.19%；美元单日+1.06%创年内最大涨幅；BTC跌破4.6万。起因叠加：鹰派点阵图 + Nscale因融资推迟与Anthropic的450亿美元数据中心项目。</div>
+      </div>
+      <div class="tli">
+        <div class="td">12.10 <span class="lk">链路C</span></div>
+        <div class="tt">特朗普称将延长中美贸易休战，中国增购大豆等商品</div>
+        <div class="tx">未说明延长期限。现行休战至2027年1月10日；美贸易代表格里尔称能否延长取决于稀土供应情况。大豆期货一度涨1.1%。</div>
+      </div>
+      <div class="tli hot">
+        <div class="td">12.11 <span class="lk">链路B</span></div>
+        <div class="tt">国际油价暴跌，WTI -5.75%至77.20、布伦特 -6.0%至84.77</div>
+        <div class="tx">双双创8月以来新低，盘中最大跌幅超7%。IEA预计四季度恢复供应过剩，沙特阿美下调1月对亚洲售价至数十年最低。</div>
+      </div>
+      <div class="tli">
+        <div class="td">12.11 <span class="lk">链路A·B</span></div>
+        <div class="tt">美股科技股反攻，纳指+1.09%、费半+4.2%、美光+7%</div>
+        <div class="tx">油价跳水带动通胀预期降温，压制加息担忧，高估值成长股获估值支撑；另有超跌抄底资金入场。但三大指数全周仍跌2.4%–3.5%。</div>
+      </div>
+      <div class="tli">
+        <div class="td">12.11 <span class="lk">链路C</span></div>
+        <div class="tt">A股低开回升，内需主线逆势领涨</div>
+        <div class="tx">上证-0.65%、沪深300-0.68%、科创50-2.82%；酒店餐饮、零售、旅游景区、影视院线领涨，贵金属、半导体、稀土垫底。成交1.72万亿放量461亿，2959只个股上涨。</div>
+      </div>
+      <div class="tli">
+        <div class="td">12.11 <span class="lk">链路B</span></div>
+        <div class="tt">霍尔木兹海峡再现油轮遇袭</div>
+        <div class="tx">一艘油轮被不明发射物击中（阿曼海塞卜东北28公里），船员安全。12月4日以来阿曼湾已有五艘油轮遇袭——地缘风险并未消失，只是被基本面过剩叙事暂时压过。</div>
+      </div>
+      <div class="tli">
+        <div class="td">12.13–16 <span class="lk">链路C</span></div>
+        <div class="tt">习近平赴迈阿密出席G20峰会，将与特朗普第四次会面</div>
+        <div class="tx">核心议题为1月到期的贸易休战如何延续，以及稀土出口与先进芯片管制的交换条件。美国国会同期拟表决限制对华芯片出口法案。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 5 · 情景推演 ═══ -->
+  <div class="section page-break">
+    <div class="s-title"><span class="n">5</span>情景推演与策略判断<span class="en">SCENARIOS</span></div>
+
+    <div class="sc no-break">
+      <div class="sc-hd">
+        <div class="si si-base">◆</div>
+        <h4>情景一 · 基准：紧缩进入「持久战」，油价低位托底</h4>
+        <span class="prob">概率 50%</span>
+      </div>
+      <div class="sc-bd">
+        <div class="prem">
+          <strong>前提假设：</strong>1月FOMC 再加息25bp（当前定价82.7%）；核心CPI在2.7%–2.9%区间横盘不回落；油价在75–85美元区间震荡，供应过剩叙事压过地缘扰动；G20 习特会达成休战技术性延期但无实质突破；美国AI资本开支增速放缓但不出现违约事件。
+        </div>
+        <div class="sig">
+          <div class="sib pos">
+            <h5>受益资产组</h5>
+            <ul>
+              <li>美元指数（利差 + 避险双支撑）</li>
+              <li>A股大消费 / 零售 / 餐饮旅游（政策定价）</li>
+              <li>港股大模型与汽车（独立产业逻辑）</li>
+              <li>短久期美债（票息确定性）</li>
+              <li>航空 / 交运（燃油成本下行）</li>
+            </ul>
+          </div>
+          <div class="sib neg">
+            <h5>承压资产组</h5>
+            <ul>
+              <li>黄金（实际利率压制，反弹受限）</li>
+              <li>A股半导体 / 电子化学品</li>
+              <li>比特币（信任重估未完成）</li>
+              <li>长久期美债（30Y 5.29%高位）</li>
+              <li>道指等利率敏感价值股</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc no-break">
+      <div class="sc-hd">
+        <div class="si si-risk">◆</div>
+        <h4>情景二 · 风险：AI融资链断裂 + 通胀二次抬头，股债双杀</h4>
+        <span class="prob">概率 30%</span>
+      </div>
+      <div class="sc-bd">
+        <div class="prem">
+          <strong>前提假设：</strong>Nscale 事件不是孤例，更多新云厂商（CoreWeave 周-15%、Nebius 周-17%、IREN 周-16.7%）出现融资失败或项目延期，信用利差快速走阔；同时油价因海峡再度封锁反弹至95美元以上，把核心CPI重新推高至3%+，美联储被迫在1月加息50bp。马斯克所称「债务危机已经来了」被验证。
+        </div>
+        <div class="sig">
+          <div class="sib pos">
+            <h5>受益资产组</h5>
+            <ul>
+              <li>美元（极端避险）</li>
+              <li>短端美债 / 现金</li>
+              <li>A股红利低波、公用事业</li>
+              <li>黄金（避险属性重新压过利率属性）</li>
+            </ul>
+          </div>
+          <div class="sib neg">
+            <h5>承压资产组</h5>
+            <ul>
+              <li>AI算力链 / 新云 / 存储芯片</li>
+              <li>科创50、恒生科技</li>
+              <li>高收益债与私募信贷</li>
+              <li>比特币（流动性 + 信任双杀）</li>
+              <li>韩国、中国台湾出口链</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc no-break">
+      <div class="sc-hd">
+        <div class="si si-bull">◆</div>
+        <h4>情景三 · 乐观：油价破位 + 休战落地，风险偏好修复</h4>
+        <span class="prob">概率 20%</span>
+      </div>
+      <div class="sc-bd">
+        <div class="prem">
+          <strong>前提假设：</strong>WTI 有效跌破75美元并向70靠拢，带动CPI在1月回落至3.3%以下，市场把1月加息概率从82.7%压回50%以下；G20 习特会明确将休战延长至2027年中，芯片法案加入豁免条款；中央经济工作会议的居民增收措施在Q1落地为具体细则。
+        </div>
+        <div class="sig">
+          <div class="sib pos">
+            <h5>受益资产组</h5>
+            <ul>
+              <li>纳斯达克 / 费城半导体（估值修复）</li>
+              <li>恒生科技、A股科创50</li>
+              <li>人民币（回升至6.60以内）</li>
+              <li>黄金（降息预期重启）</li>
+              <li>原油消费国股市、航空</li>
+            </ul>
+          </div>
+          <div class="sib neg">
+            <h5>承压资产组</h5>
+            <ul>
+              <li>美元指数（回吐七连涨）</li>
+              <li>能源股与油服</li>
+              <li>产油国主权债（沙特、俄罗斯）</li>
+              <li>能源出口型新兴市场货币</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict no-break">
+      <h4>综合判断面板</h4>
+      <div class="vg">
+        <div class="vi"><span class="vn">美元指数</span><span class="vc vc-up">偏强</span></div>
+        <div class="vi"><span class="vn">USD/CNH</span><span class="vc vc-fl">6.65–6.72</span></div>
+        <div class="vi"><span class="vn">10Y 美债</span><span class="vc vc-fl">4.80–5.05%</span></div>
+        <div class="vi"><span class="vn">黄金</span><span class="vc vc-dn">反弹受限</span></div>
+        <div class="vi"><span class="vn">WTI 原油</span><span class="vc vc-dn">75–85 偏弱</span></div>
+        <div class="vi"><span class="vn">LME 铜</span><span class="vc vc-fl">高位震荡</span></div>
+        <div class="vi"><span class="vn">沪深300</span><span class="vc vc-fl">抗跌 · 区间</span></div>
+        <div class="vi"><span class="vn">科创50</span><span class="vc vc-dn">承压</span></div>
+        <div class="vi"><span class="vn">恒生科技</span><span class="vc vc-up">结构性偏强</span></div>
+        <div class="vi"><span class="vn">标普500</span><span class="vc vc-fl">高波动整理</span></div>
+        <div class="vi"><span class="vn">纳斯达克</span><span class="vc vc-fl">双向大波动</span></div>
+        <div class="vi"><span class="vn">比特币</span><span class="vc vc-dn">弱势寻底</span></div>
+      </div>
+      <div class="vnote">
+        <b>操作层三点：</b>① 本周最重要的不是「加不加息」而是「曲线平坦化」——2Y与10Y仅差15bp，任何一端异动都会被放大，久期敞口应压到中性以下。② A股当前是<b>政策定价市</b>：1.72万亿成交放量但资金只进内需不进成长，结构上应超配消费/零售/器械、低配半导体，直到G20结果明朗。③ 油价的下跌是本周唯一的多头朋友，也是最脆弱的假设——霍尔木兹袭击并未停止，做空油价的仓位已相当拥挤，任何一次重大袭击都可能让「通胀预期降温」这条链瞬间反转，这也是情景二被赋予30%高概率的核心原因。
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>宏观形势分析报告</span> · 2026-12-13 · 数据截至 12.11 收盘<br>
+    覆盖：货币政策 · 汇率债券 · 大宗商品 · A股港股 · 美股<br>
+    本报告基于公开信息整理，仅供内部研究参考，不构成投资建议
+  </div>
+
+</div>
+</body>
+</html>
